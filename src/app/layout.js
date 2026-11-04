@@ -9,6 +9,7 @@ const inter = Inter({
 })
 
 export const metadata = {
+  metadataBase: new URL('https://zakirgowani.dev'),
   title: "Zakir's Portfolio",
   subtitle: "Zakir Gowani is a full-stack software engineer with 8+ years of professional experience.",
   description: "Zakir Gowani's portfolio of software projects",

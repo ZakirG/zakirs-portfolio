@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Zakir Gowani — Portfolio
 
-## Getting Started
+Next.js App Router site. Production target: **https://zakirgowani.dev** on Ubuntu 24.04 (DigitalOcean).
 
-First, run the development server:
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm ci
+npm run build
+npm run start
+```
 
-## Learn More
+## Deploy on Ubuntu 24.04 (DigitalOcean)
 
-To learn more about Next.js, take a look at the following resources:
+**Stack:** Node.js 22 LTS, Nginx reverse proxy, Let's Encrypt, systemd.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Droplet setup:** Ubuntu 24.04, UFW allow OpenSSH + `Nginx Full`, install Node 22 (NodeSource or nvm), Nginx, Certbot.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **App directory:** clone this repo to `/var/www/zakirs-portfolio`, owned by your deploy user; ensure `www-data` can read the built artifacts.
 
-## Deploy on Vercel
+3. **Build and standalone assets** (from repo root):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   npm ci
+   npm run build
+   cp -r .next/static .next/standalone/.next/static
+   cp -r public .next/standalone/public
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   Or run `./deploy/deploy.sh` after setting `APP_DIR` if the repo lives elsewhere.
+
+4. **systemd:** edit `deploy/zakir-portfolio.service` if paths differ, copy to `/etc/systemd/system/`, then `daemon-reload`, `enable`, `start`.
+
+5. **Nginx:** copy `deploy/nginx-zakirgowani.dev.conf` to `/etc/nginx/sites-available/`, enable the site, `nginx -t`, reload.
+
+6. **TLS:** `sudo certbot --nginx -d zakirgowani.dev -d www.zakirgowani.dev`
+
+7. **DNS:** A records for `@` and `www` pointing at the droplet IP.
+
+**Redeploy:** `git pull`, `./deploy/deploy.sh`, or repeat build + static/public copy + `sudo systemctl restart zakir-portfolio`.
+
+## Versions
+
+Pinned for security patches (Maintenance LTS): **Next.js 15.5.29**, **React 19**.

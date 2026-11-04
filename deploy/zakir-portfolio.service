@@ -1,0 +1,23 @@
+# Install: edit paths/User if needed, then:
+# sudo cp deploy/zakir-portfolio.service /etc/systemd/system/zakir-portfolio.service
+# sudo systemctl daemon-reload
+# sudo systemctl enable --now zakir-portfolio
+
+[Unit]
+Description=Zakir Gowani portfolio (Next.js standalone)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/zakirs-portfolio/.next/standalone
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

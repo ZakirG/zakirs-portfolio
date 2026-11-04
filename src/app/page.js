@@ -1,5 +1,4 @@
 import { projects } from '@/data/projects'
-import { metadata } from './layout'
 import ProjectCard from '@/components/ProjectCard'
 import Image from 'next/image'
 
@@ -24,7 +23,7 @@ export default function Home() {
           </a>
           {' '}is a full-stack software engineer with 8+ years of professional experience.
         </p>
-        <p className="text-lg text-gray-500">Below are software projects that I've built or contributed to.</p>
+        <p className="text-lg text-gray-500">Below are software projects I have built or contributed to.</p>
         {/* <p className="text-xl text-gray-600 mb-2">Software projects that I've built or contributed to</p> */}
 
       </header>
