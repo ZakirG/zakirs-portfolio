@@ -21,7 +21,7 @@ export default function Home() {
           <a href="https://www.linkedin.com/in/zakir-g-8976a511/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline">
             Zakir Gowani
           </a>
-          {' '}is a full-stack software engineer with 8+ years of professional experience.
+          {' '}is a Staff Software Engineer with 9+ years of professional experience.
         </p>
         <p className="text-lg text-black">Below are software projects I have built or contributed to.</p>
         {/* <p className="text-xl text-gray-600 mb-2">Software projects that I've built or contributed to</p> */}

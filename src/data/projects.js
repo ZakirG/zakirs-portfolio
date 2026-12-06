@@ -2,7 +2,7 @@ export const projects = [
   {
     id: 'fotofun',
     title: 'FotoFun',
-    subtitle: 'Cursor for Image Editing',
+    subtitle: 'AI Agent for Image Editing',
     projectType: 'In a Team of 3',
     year: '2025',
     description: "FotoFun is a open-source Photoshop clone with an AI agent that can use any tool in the toolbar, generate images, perform AI inpainting, and more. The AI agent has access to sequential processing via the Vercel AI SDK -- it can make up to 10 tool calls back to back from one prompt. It's like Cursor for image editing.",
@@ -26,7 +26,7 @@ export const projects = [
   {
     id: 'opus-melody',
     title: 'OpusMelody',
-    subtitle: 'Cursor for Music Composition',
+    subtitle: 'AI Agent for Music Composition',
     projectType: 'Solo Project',
     year: '2025',
     description: "OpusMelody is a digital audio workstation (DAW) with an applied music theory engine and an AI agent capable of revising compositions - generating chords, making them bigger/smaller, adding melodies, changing octaves, performing chord inversions, and more. It's like Cursor for music composition. Launched to 260+ unique users, 22 email signups and counting.",
@@ -77,7 +77,7 @@ export const projects = [
         <h4>Orchestrate Your Progressions</h4>
         <ul>
             <li>Two-voice counterpoint with focused chord tone selection (ex: top line and lower middle line)</li>
-            <li>Three-voice and four-voice counterpoint algorithms, still rough but good enough to be dangerous</li>
+            <li>Three-voice and four-voice counterpoint algorithms</li>
             <li>Standard arpeggios that can be set to quarter note, eighth note, customize number of repetitions per chord</li>
             <li>Randomized spiral-shaped arpeggios</li>
             <li>And more monophonic arpeggio shapes that can serve as orchestration support</li>

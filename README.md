@@ -36,7 +36,7 @@ This droplet runs other workloads besides the portfolio. A redeploy must only st
 
 ## How the site is configured
 
-The live app is **not** the layout described by the files in `deploy/`. Those files (`deploy.sh`, `zakir-portfolio.service`, `nginx-zakirgowani.dev.conf`) assume `/var/www/zakirs-portfolio`, user `www-data`, a unit named `zakir-portfolio`, and `node server.js` from the standalone build. None of that is installed. `/var/www` only contains the stock `html` docroot.
+`deploy/deploy.sh`, `deploy/zakir-portfolio.service`, and `deploy/nginx-zakirgowani.dev.conf` describe a layout that is not installed: `/var/www/zakirs-portfolio`, user `www-data`, a unit named `zakir-portfolio`, and `node server.js` from the standalone build. `/var/www` only contains the stock `html` docroot. The script that matches this droplet is `deploy/redeploy.sh`.
 
 What is actually running:
 
@@ -66,20 +66,17 @@ What is actually running:
 
 ## Redeploy
 
-SSH in, then on the droplet stop the site, fast-forward `main`, install, build, and start it again. Build while the service is stopped so the running server is not reading `.next` while it is replaced. The box has about 2 GB of RAM plus other workloads, so the build may use swap. Cap the Node heap so a build spike does not get the whole machine killed.
+From your machine, or from a shell that is already on the droplet:
 
 ```bash
-ssh root@167.71.152.105
-systemctl stop portfolio
-sudo -u portfolio git -C /home/portfolio pull --ff-only origin main
-sudo -u portfolio env npm_config_cache=/var/cache/portfolio-npm npm --prefix /home/portfolio ci
-sudo -u portfolio env npm_config_cache=/var/cache/portfolio-npm NODE_OPTIONS=--max-old-space-size=640 npm --prefix /home/portfolio run build
-systemctl start portfolio
-systemctl is-active portfolio
-curl -sI https://zakirgowani.dev
+./deploy/redeploy.sh
 ```
 
-Do not run `./deploy/deploy.sh` on this droplet. It restarts `zakir-portfolio`, which does not exist, and it assumes the app lives in `/var/www/zakirs-portfolio`.
+The script looks for `/home/portfolio/.git` and `/etc/systemd/system/portfolio.service`. If both are present, it deploys on this machine. If they are not, it copies itself over `ssh root@167.71.152.105` and runs that copy there, so the droplet does not SSH again. Override the SSH target with `DEPLOY_HOST` if the login changes.
+
+On the droplet it fast-forwards `main` as the `portfolio` user, stops `portfolio`, runs `npm ci` and `npm run build` (Node heap capped at 640 MB), deletes `.next/cache/images` so replaced screenshots are not served from the optimizer cache, then starts `portfolio` and checks that https://zakirgowani.dev returns 200. The site stays up if `git pull` fails. If install or build fails after the stop, it starts `portfolio` again.
+
+Do not run `./deploy/deploy.sh`. It restarts `zakir-portfolio`, which does not exist.
 
 ## Versions
 
