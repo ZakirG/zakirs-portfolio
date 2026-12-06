@@ -48,12 +48,8 @@ export default function ProjectCard({ project }) {
               
               {/* Project Type and Year Badges */}
                <div className="text-right flex flex-col gap-2 px-2">
-                 <div className="inline-flex items-center px-4 py-1 rounded-full text-xs font-medium bg-gradient-to-r from-blue-100 to-blue-200 text-blue-800 whitespace-nowrap">
-                   {project.projectType}
-                 </div>
-                 <div className="inline-flex items-center px-4 py-1 rounded-full text-xs font-medium bg-gradient-to-r from-green-200 to-green-300 whitespace-nowrap font-bold">
-                   {project.year}
-                 </div>
+                 <span className="badge-type">{project.projectType}</span>
+                 <span className="badge-year">{project.year}</span>
                </div>
             </div>
           </div>

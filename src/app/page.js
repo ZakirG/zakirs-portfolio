@@ -8,22 +8,22 @@ export default function Home() {
       <header className="text-center py-4">
         <div className="mb-4 flex justify-center">
           <Image
-            src="/logo-1.png"
+            src="/logo-2.png"
             alt="Zakir's Portfolio"
-            width={260}
-            height={67}
+            width={995}
+            height={314}
             className="h-auto max-w-sm"
             priority
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </div>
-        <p className="text-lg text-gray-500">
+        <p className="text-lg text-black">
           <a href="https://www.linkedin.com/in/zakir-g-8976a511/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 hover:underline">
             Zakir Gowani
           </a>
           {' '}is a full-stack software engineer with 8+ years of professional experience.
         </p>
-        <p className="text-lg text-gray-500">Below are software projects I have built or contributed to.</p>
+        <p className="text-lg text-black">Below are software projects I have built or contributed to.</p>
         {/* <p className="text-xl text-gray-600 mb-2">Software projects that I've built or contributed to</p> */}
 
       </header>

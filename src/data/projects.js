@@ -99,7 +99,6 @@ export const projects = [
     `,
     links: [
       { title: 'Technical Demo', href: 'https://youtu.be/-cH_U4N0nSw?si=U3xLxx2wcTod0K4W' },
-      { title: 'Try OpusMelody', href: 'https://opusmelody.com' }
     ]
   },
   {
@@ -181,9 +180,7 @@ export const projects = [
     ],
     description: "A personalized AI accountability coach that checks in with you over email 3 times a day to make sure you’re on track toward your goals. Includes an RPG-style profile card that gamifies what you're working on. Deployed with React, Flask, Digital Ocean, OpenRouter, nginx, gunicorn, Stripe, SendGrid.",
     contribution: "",
-    links: [
-      { title: 'Daily Angel', href: 'https://dailyangel.me' },
-    ]
+    links: []
   },
   {
     id: 'ctds',

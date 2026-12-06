@@ -75,12 +75,8 @@ export default function ProjectPageClient({ projectId }) {
         <h1 className="text-4xl font-bold text-gray-900">{project.title}</h1>
         
         <div className="flex flex-wrap gap-3">
-          <div className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-blue-100 to-blue-200 text-blue-800">
-            {project.projectType}
-          </div>
-          <div className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-green-200 to-green-300 font-bold">
-            {project.year}
-          </div>
+          <span className="badge-type badge-type-lg">{project.projectType}</span>
+          <span className="badge-year badge-year-lg">{project.year}</span>
         </div>
 
         {project.technologies && (
