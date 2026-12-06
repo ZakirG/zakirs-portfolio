@@ -59,7 +59,18 @@ redeploy() {
   systemctl_cmd start "$UNIT"
   STOPPED=0
   systemctl_cmd is-active "$UNIT"
-  curl -fsS -o /dev/null -w "https://zakirgowani.dev %{http_code}\n" https://zakirgowani.dev
+  echo "checking https://zakirgowani.dev"
+  code="000"
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
+    code="$(curl -sS -o /dev/null -w "%{http_code}" https://zakirgowani.dev || true)"
+    if [[ "$code" == "200" ]]; then
+      echo "https://zakirgowani.dev 200"
+      return 0
+    fi
+    sleep 1
+  done
+  echo "https://zakirgowani.dev ${code}" >&2
+  exit 1
 }
 
 if is_droplet; then

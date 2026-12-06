@@ -36,7 +36,7 @@ This droplet runs other workloads besides the portfolio. A redeploy must only st
 
 ## How the site is configured
 
-`deploy/deploy.sh`, `deploy/zakir-portfolio.service`, and `deploy/nginx-zakirgowani.dev.conf` describe a layout that is not installed: `/var/www/zakirs-portfolio`, user `www-data`, a unit named `zakir-portfolio`, and `node server.js` from the standalone build. `/var/www` only contains the stock `html` docroot. The script that matches this droplet is `deploy/redeploy.sh`.
+`deploy/deploy.sh` runs `deploy/redeploy.sh`. `deploy/zakir-portfolio.service` and `deploy/nginx-zakirgowani.dev.conf` describe a layout that is not installed: `/var/www/zakirs-portfolio`, user `www-data`, a unit named `zakir-portfolio`, and `node server.js` from the standalone build. `/var/www` only contains the stock `html` docroot.
 
 What is actually running:
 
@@ -76,7 +76,7 @@ The script looks for `/home/portfolio/.git` and `/etc/systemd/system/portfolio.s
 
 On the droplet it fast-forwards `main` as the `portfolio` user, stops `portfolio`, runs `npm ci` and `npm run build` (Node heap capped at 640 MB), deletes `.next/cache/images` so replaced screenshots are not served from the optimizer cache, then starts `portfolio` and checks that https://zakirgowani.dev returns 200. The site stays up if `git pull` fails. If install or build fails after the stop, it starts `portfolio` again.
 
-Do not run `./deploy/deploy.sh`. It restarts `zakir-portfolio`, which does not exist.
+`./deploy/deploy.sh` is the same command. It hands off to `redeploy.sh`.
 
 ## Versions
 
