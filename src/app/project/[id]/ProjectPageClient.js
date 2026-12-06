@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link'
 import Image from 'next/image'
 import { projects } from '@/data/projects'
@@ -10,6 +10,9 @@ export default function ProjectPageClient({ projectId }) {
   const [carouselOpen, setCarouselOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [loadedImages, setLoadedImages] = useState({});
+  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
+  const shotsRef = useRef(null);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -28,6 +31,23 @@ export default function ProjectPageClient({ projectId }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- keyboard handlers tied to carousel + project images length
   }, [carouselOpen]);
+
+  useEffect(() => {
+    setVideoPlaying(false);
+    setPosterFailed(false);
+    const root = shotsRef.current;
+    if (!root) return;
+    const imgs = root.querySelectorAll('img[data-shot]');
+    const mark = (img) => {
+      const key = img.getAttribute('data-shot');
+      if (!key) return;
+      setLoadedImages((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
+    };
+    imgs.forEach((img) => {
+      if (img.complete && img.naturalWidth > 0) mark(img);
+      else img.addEventListener('load', () => mark(img), { once: true });
+    });
+  }, [projectId]);
 
   if (!project) {
     return <div>Project not found</div>
@@ -110,14 +130,35 @@ export default function ProjectPageClient({ projectId }) {
           <h2 className="text-xl font-semibold text-gray-900">Project Video</h2>
           <div className="max-w-[1100px] mx-auto">
             <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
-              <iframe
-                className="absolute top-0 left-0 w-full h-full rounded-lg border border-gray-200"
-                src={`https://www.youtube.com/embed/${project.youtubeVideoId}`}
-                title={`${project.title} Video`}
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              ></iframe>
+              {videoPlaying ? (
+                <iframe
+                  className="absolute top-0 left-0 w-full h-full rounded-lg border border-gray-200"
+                  src={`https://www.youtube.com/embed/${project.youtubeVideoId}?autoplay=1`}
+                  title={`${project.title} Video`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                ></iframe>
+              ) : (
+                <button
+                  type="button"
+                  className="absolute inset-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-100"
+                  onClick={() => setVideoPlaying(true)}
+                  aria-label={`Play ${project.title} video`}
+                >
+                  <img
+                    src={`https://i.ytimg.com/vi/${project.youtubeVideoId}/${posterFailed ? 'hqdefault' : 'maxresdefault'}.jpg`}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover"
+                    onError={() => setPosterFailed(true)}
+                  />
+                  <span className="absolute inset-0 bg-black/25" />
+                  <span className="relative z-10 mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-black/60">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </span>
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -147,23 +188,25 @@ export default function ProjectPageClient({ projectId }) {
 
       <div className="space-y-4">
         <h2 className="text-xl font-semibold text-gray-900">Project Images</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div ref={shotsRef} className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {project.images.map((image, index) => (
           <div 
             key={index} 
-            className="relative aspect-video cursor-pointer transition-transform hover:scale-105"
+            className="relative aspect-video cursor-pointer overflow-hidden rounded-lg border border-gray-200 bg-gray-100 transition-transform hover:scale-105"
             onClick={() => openCarousel(index)}
           >
-            {!loadedImages[image] && (
-              <div className="absolute inset-0 flex items-center justify-center bg-gray-100 rounded-lg">
-                <div className="loading-spinner"></div>
-              </div>
-            )}
+            <div
+              className={`skeleton-shimmer absolute inset-0 transition-opacity duration-500 ${loadedImages[image] ? 'opacity-0' : 'opacity-100'}`}
+              aria-hidden="true"
+            />
             <Image
               src={image}
               alt={`${project.title} screenshot ${index + 1}`}
               fill
-              className={`object-cover rounded-lg border border-gray-200 ${loadedImages[image] ? 'image-fade-in' : 'opacity-0'}`}
+              priority={index === 0}
+              sizes="(max-width: 768px) 100vw, 600px"
+              data-shot={image}
+              className={`object-cover transition-opacity duration-500 ${loadedImages[image] ? 'opacity-100' : 'opacity-0'}`}
               onLoad={() => setLoadedImages(prev => ({ ...prev, [image]: true }))}
             />
           </div>
@@ -221,6 +264,7 @@ export default function ProjectPageClient({ projectId }) {
                 src={project.images[currentImageIndex]}
                 alt={`${project.title} screenshot ${currentImageIndex + 1}`}
                 fill
+                sizes="(max-width: 1280px) 100vw, 1024px"
                 className="object-contain rounded-lg"
               />
             </div>

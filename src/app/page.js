@@ -14,7 +14,7 @@ export default function Home() {
             height={314}
             className="h-auto max-w-sm"
             priority
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            sizes="(max-width: 384px) 90vw, 384px"
           />
         </div>
         <p className="text-lg text-black">
@@ -29,8 +29,8 @@ export default function Home() {
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projects.filter(project => !project.hidden).map((project) => (
-          <ProjectCard key={project.id} project={project} />
+        {projects.filter(project => !project.hidden).map((project, index) => (
+          <ProjectCard key={project.id} project={project} priority={index < 3} />
         ))}
       </div>
     </div>

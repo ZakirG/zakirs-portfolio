@@ -1,20 +1,13 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import CardThumbnail from '@/components/CardThumbnail'
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, priority = false }) {
   return (
     <Link href={`/project/${project.id}`} className="group block">
       <div className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden transition-all duration-300 group-hover:shadow-lg group-hover:-translate-y-1 h-full">
-        {/* Project Image */}
         <div className="p-1.5">
           <div className="relative h-48 w-full bg-gray-100 rounded-lg overflow-hidden">
-            <Image
-              src={project.mainImage}
-              alt={project.title}
-              fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-            {/* Play Button Overlay - Only show if project has video */}
+            <CardThumbnail src={project.mainImage} alt={project.title} priority={priority} />
             {project.youtubeVideoId && (
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="bg-black bg-opacity-60 rounded-full p-3 transition-all duration-300 group-hover:bg-opacity-80">
