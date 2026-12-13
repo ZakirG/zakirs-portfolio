@@ -86,13 +86,13 @@ export default function ProjectPageClient({ projectId }) {
     <div className="space-y-8">
       <Link 
         href="/"
-        className="inline-flex items-center text-gray-600 hover:text-gray-900"
+        className="inline-flex items-center text-gray-600 hover:text-gray-900 dark:text-zinc-400 dark:hover:text-zinc-100"
       >
         ← Back to Projects Page
       </Link>
 
       <header className="space-y-4">
-        <h1 className="text-4xl font-bold text-gray-900">{project.title}</h1>
+        <h1 className="text-4xl font-bold text-gray-900 dark:text-zinc-100">{project.title}</h1>
         
         <div className="flex flex-wrap gap-3">
           <span className="badge-type badge-type-lg">{project.projectType}</span>
@@ -101,11 +101,11 @@ export default function ProjectPageClient({ projectId }) {
 
         {project.technologies && (
           <div>
-            <h4 className="text-sm font-semibold text-gray-900 mb-3">Technologies</h4>
+            <h4 className="text-sm font-semibold text-gray-900 dark:text-zinc-100 mb-3">Technologies</h4>
             <div className="grid grid-cols-2 gap-x-8 gap-y-1 w-fit">
               {project.technologies.map((tech, index) => (
-                <div key={index} className="flex items-center text-sm text-gray-600">
-                  <span className="mr-2 text-blue-500">•</span>
+                <div key={index} className="flex items-center text-sm text-gray-600 dark:text-zinc-300">
+                  <span className="mr-2 text-blue-500 dark:text-blue-400">•</span>
                   {tech}
                 </div>
               ))}
@@ -113,13 +113,13 @@ export default function ProjectPageClient({ projectId }) {
           </div>
         )}
 
-        <p className="text-gray-600">{project.description}</p>
+        <p className="text-gray-600 dark:text-zinc-300">{project.description}</p>
       </header>
 
       
       {project.contribution && (
         <div className="max-w-none">
-          <p className="text-gray-600">
+          <p className="text-gray-600 dark:text-zinc-300">
             {formatText(project.contribution)}
           </p>
         </div>
@@ -127,12 +127,12 @@ export default function ProjectPageClient({ projectId }) {
 
       {project.youtubeVideoId && (
         <div className="space-y-4">
-          <h2 className="text-xl font-semibold text-gray-900">Project Video</h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-zinc-100">Project Video</h2>
           <div className="max-w-[1100px] mx-auto">
             <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
               {videoPlaying ? (
                 <iframe
-                  className="absolute top-0 left-0 w-full h-full rounded-lg border border-gray-200"
+                  className="absolute top-0 left-0 w-full h-full rounded-lg border border-gray-200 dark:border-zinc-800"
                   src={`https://www.youtube.com/embed/${project.youtubeVideoId}?autoplay=1`}
                   title={`${project.title} Video`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -141,7 +141,7 @@ export default function ProjectPageClient({ projectId }) {
               ) : (
                 <button
                   type="button"
-                  className="absolute inset-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-100"
+                  className="absolute inset-0 overflow-hidden rounded-lg border border-gray-200 dark:border-zinc-800 bg-gray-100 dark:bg-zinc-800"
                   onClick={() => setVideoPlaying(true)}
                   aria-label={`Play ${project.title} video`}
                 >
@@ -166,7 +166,7 @@ export default function ProjectPageClient({ projectId }) {
 
       {project.links && project.links.length > 0 && (
         <div className="space-y-4">
-          <h2 className="text-xl font-semibold text-gray-900">Related Links</h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-zinc-100">Related Links</h2>
           <div className="flex flex-col space-y-2">
             {project.links.map((link, index) => (
               <a
@@ -174,7 +174,7 @@ export default function ProjectPageClient({ projectId }) {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center text-blue-600 hover:text-blue-800 hover:underline"
+                className="inline-flex items-center text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 hover:underline"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
@@ -187,12 +187,12 @@ export default function ProjectPageClient({ projectId }) {
       )}
 
       <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-gray-900">Project Images</h2>
+        <h2 className="text-xl font-semibold text-gray-900 dark:text-zinc-100">Project Images</h2>
         <div ref={shotsRef} className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {project.images.map((image, index) => (
           <div 
             key={index} 
-            className="relative aspect-video cursor-pointer overflow-hidden rounded-lg border border-gray-200 bg-gray-100 transition-transform hover:scale-105"
+            className="relative aspect-video cursor-pointer overflow-hidden rounded-lg border border-gray-200 dark:border-zinc-800 bg-gray-100 dark:bg-zinc-800 transition-transform hover:scale-105"
             onClick={() => openCarousel(index)}
           >
             <div
@@ -216,7 +216,7 @@ export default function ProjectPageClient({ projectId }) {
       
       {project.contributionHTML && (
         <div className="max-w-none mt-12">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-6">Project Details</h2>
+          <h2 className="text-2xl font-semibold text-gray-900 dark:text-zinc-100 mb-6">Project Details</h2>
           <div 
             dangerouslySetInnerHTML={{ __html: project.contributionHTML }}
             className="contribution-content" 

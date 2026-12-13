@@ -4,9 +4,9 @@ import CardThumbnail from '@/components/CardThumbnail'
 export default function ProjectCard({ project, priority = false }) {
   return (
     <Link href={`/project/${project.id}`} className="group block">
-      <div className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden transition-all duration-300 group-hover:shadow-lg group-hover:-translate-y-1 h-full">
+      <div className="bg-white dark:bg-zinc-900/90 rounded-lg border border-gray-200 dark:border-zinc-800 shadow-sm overflow-hidden transition-all duration-300 group-hover:shadow-lg group-hover:-translate-y-1 h-full">
         <div className="p-1.5">
-          <div className="relative h-48 w-full bg-gray-100 rounded-lg overflow-hidden">
+          <div className="relative h-48 w-full bg-gray-100 dark:bg-zinc-800 rounded-lg overflow-hidden">
             <CardThumbnail src={project.mainImage} alt={project.title} priority={priority} />
             {project.youtubeVideoId && (
               <div className="absolute inset-0 flex items-center justify-center">
@@ -31,10 +31,10 @@ export default function ProjectCard({ project, priority = false }) {
           <div className="mb-4">
             <div className="flex items-start justify-between">
               <div className="px-2">
-                <h3 className="font-semibold text-gray-900 text-lg">
+                <h3 className="font-semibold text-gray-900 dark:text-zinc-100 text-lg">
                   {project.title}
                 </h3>
-                <p className="text-gray-500 text-xs">
+                <p className="text-gray-500 dark:text-zinc-400 text-xs">
                   {project.subtitle}
                 </p>
               </div>
@@ -48,16 +48,16 @@ export default function ProjectCard({ project, priority = false }) {
           </div>
           
           {/* Horizontal Divider */}
-          <div className="border-t border-gray-100 mb-4"></div>
+          <div className="border-t border-gray-100 dark:border-zinc-800 mb-4"></div>
           
           {/* Technologies Section */}
           {project.technologies && (
             <>
               <div className="mb-4">
-                <h4 className="text-sm font-semibold text-gray-900 mb-3">Technologies</h4>
+                <h4 className="text-sm font-semibold text-gray-900 dark:text-zinc-100 mb-3">Technologies</h4>
                 <div className="grid grid-cols-2 gap-x-4">
                   {project.technologies.map((tech, index) => (
-                    <div key={index} className="flex items-center text-xs text-gray-600 mb-1">
+                    <div key={index} className="flex items-center text-xs text-gray-600 dark:text-zinc-300 mb-1">
                       <span className="mr-2">•</span>
                       {tech}
                     </div>
@@ -66,13 +66,13 @@ export default function ProjectCard({ project, priority = false }) {
               </div>
               
                              {/* Horizontal Divider */}
-               <div className="border-t border-gray-100 mb-4"></div>
+               <div className="border-t border-gray-100 dark:border-zinc-800 mb-4"></div>
             </>
           )}
           
           {/* Project Description */}
           <div>
-            <p className="text-gray-700 text-sm leading-relaxed">
+            <p className="text-gray-700 dark:text-zinc-300 text-sm leading-relaxed">
               {(project.description || project.contribution)?.replace(/<br\/>/g, ' ').replace(/<[^>]*>/g, '')}
             </p>
           </div>

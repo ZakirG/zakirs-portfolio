@@ -6,6 +6,10 @@ body {
   color: black;
 }
 
+.dark body {
+  color: #f4f4f5;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -26,6 +30,16 @@ body {
   background-size: 200% 100%;
   background-repeat: no-repeat;
   animation: skeleton-shimmer 1.35s ease-in-out infinite;
+}
+
+.dark .skeleton-shimmer {
+  background-color: #27272a;
+  background-image: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0) 70%
+  );
 }
 
 @keyframes skeleton-shimmer {
@@ -93,6 +107,13 @@ body {
     linear-gradient(to right, #93c5fd, #3b82f6);
 }
 
+.dark .badge-type {
+  color: #93c5fd;
+  background-image:
+    linear-gradient(#18181b, #18181b),
+    linear-gradient(to right, #3b82f6, #1d4ed8);
+}
+
 .badge-year {
   display: inline-flex;
   align-items: center;
@@ -109,6 +130,13 @@ body {
   background-image:
     linear-gradient(#fff, #fff),
     linear-gradient(to right, #86efac, #22c55e);
+}
+
+.dark .badge-year {
+  color: #86efac;
+  background-image:
+    linear-gradient(#18181b, #18181b),
+    linear-gradient(to right, #22c55e, #15803d);
 }
 
 .badge-type-lg {
